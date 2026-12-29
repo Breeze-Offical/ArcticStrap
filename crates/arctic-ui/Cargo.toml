@@ -1,0 +1,18 @@
+[package]
+name = "arctic-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+arctic-core.workspace = true
+arctic-platform.workspace = true
+arctic-roblox.workspace = true
+arctic-net.workspace = true
+arctic-updater.workspace = true
+iced.workspace = true
+
+[lints]
+workspace = true

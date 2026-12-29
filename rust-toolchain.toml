@@ -1,0 +1,7 @@
+# Pin to stable Rust for reproducible builds across Linux dev and Windows CI.
+# On Arch Linux with rustup installed, run:
+#   rustup target add x86_64-pc-windows-msvc
+[toolchain]
+channel = "stable"
+components = ["rustfmt", "clippy"]
+targets = ["x86_64-pc-windows-msvc"]

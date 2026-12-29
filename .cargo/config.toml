@@ -1,0 +1,10 @@
+# Cargo configuration for ArcticStrap.
+# Cross-compilation to Windows x86_64 MSVC from Arch Linux uses cargo-xwin:
+#   cargo xwin build --target x86_64-pc-windows-msvc --release
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[alias]
+win-check = "xwin check --workspace --target x86_64-pc-windows-msvc"
+win-build = "xwin build --workspace --target x86_64-pc-windows-msvc"

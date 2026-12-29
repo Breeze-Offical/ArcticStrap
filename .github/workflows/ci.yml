@@ -1,0 +1,124 @@
+name: ArcticStrap CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  linux-checks:
+    name: Linux Format, Clippy & Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Iced Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libxkbcommon-dev \
+            libwayland-dev \
+            libx11-dev \
+            libxcursor-dev \
+            libxi-dev \
+            libxrandr-dev \
+            libfontconfig1-dev \
+            libfreetype-dev \
+            libasound2-dev
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.101.0"
+          components: rustfmt, clippy
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run Linux unit tests
+        run: cargo test --workspace
+
+  security-audit:
+    name: Dependency & Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.101.0"
+
+      - name: Refresh lockfile metadata for full dependency audit
+        run: cargo metadata --format-version 1 > /dev/null
+
+      - name: Run cargo-audit
+        uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  windows-msvc:
+    name: Windows x86_64 MSVC Build & Package
+    runs-on: windows-latest
+    needs: [linux-checks]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.101.0"
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run Windows unit tests
+        run: cargo test --workspace --target x86_64-pc-windows-msvc
+
+      - name: Build Windows release binary
+        run: cargo build --workspace --release --target x86_64-pc-windows-msvc
+
+      - name: Package release artifact
+        shell: pwsh
+        run: |
+          $stage = "dist/ArcticStrap-windows-x86_64"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "target/x86_64-pc-windows-msvc/release/arctic-strap.exe" "$stage/"
+          Copy-Item "README.md" "$stage/"
+          Copy-Item "LICENSE" "$stage/"
+          Copy-Item "docs/ARCHITECTURE.md" "$stage/"
+          $hash = (Get-FileHash "$stage/arctic-strap.exe" -Algorithm SHA256).Hash.ToLower()
+          "$hash  arctic-strap.exe" | Out-File -FilePath "$stage/arctic-strap.exe.sha256" -Encoding ascii
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/ArcticStrap-windows-x86_64.zip" -Force
+
+      - name: Upload Windows artifact (no public release published)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArcticStrap-windows-x86_64
+          path: dist/ArcticStrap-windows-x86_64.zip
+          retention-days: 14
+          if-no-files-found: error
