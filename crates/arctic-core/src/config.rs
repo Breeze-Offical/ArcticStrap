@@ -340,10 +340,9 @@ fn validate_profile_name(raw: &str) -> Result<String> {
             "profile name must be at most 64 characters".to_string(),
         ));
     }
-    if name
-        .chars()
-        .any(|c| c.is_control() || matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|'))
-    {
+    if name.chars().any(|c| {
+        c.is_control() || matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|')
+    }) {
         return Err(ArcticError::Config(format!(
             "profile name {name:?} contains invalid characters"
         )));

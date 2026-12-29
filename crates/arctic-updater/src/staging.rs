@@ -17,12 +17,7 @@ use crate::verify::{VerifiedManifest, verify_staged_file};
 /// Transport boundary for downloading manifest artifacts into a private staging path.
 pub trait ArtifactTransport {
     /// Downloads an HTTPS URL into `destination_path`, enforcing `max_bytes`.
-    fn download_to_path(
-        &self,
-        url: &str,
-        destination_path: &Path,
-        max_bytes: u64,
-    ) -> Result<()>;
+    fn download_to_path(&self, url: &str, destination_path: &Path, max_bytes: u64) -> Result<()>;
 }
 
 /// Describes a verified artifact sitting inside ArcticStrap's private staging dir.

@@ -349,6 +349,9 @@ mod tests {
 
     #[test]
     fn sanitizes_control_characters() {
-        assert_eq!(sanitize_log_text("ok\n[ERROR] forged"), "ok\\n[ERROR] forged");
+        assert_eq!(
+            sanitize_log_text("ok\n[ERROR] forged"),
+            "ok\\n[ERROR] forged"
+        );
     }
 }

@@ -15,6 +15,5 @@ pub use config::{
     restore_basic_settings, write_basic_settings,
 };
 pub use version::{
-    DiscoveryReport, InstalledVersion, RobloxVersion, discover_installations,
-    installed_versions,
+    DiscoveryReport, InstalledVersion, RobloxVersion, discover_installations, installed_versions,
 };

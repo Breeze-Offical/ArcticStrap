@@ -54,9 +54,11 @@ impl<T> TaskHandle<T> {
 
     /// Waits for the background task to complete and returns its result.
     pub fn join(self) -> Result<T> {
-        self.handle
-            .join()
-            .unwrap_or_else(|_| Err(ArcticError::Platform("background task panicked".to_string())))
+        self.handle.join().unwrap_or_else(|_| {
+            Err(ArcticError::Platform(
+                "background task panicked".to_string(),
+            ))
+        })
     }
 }
 

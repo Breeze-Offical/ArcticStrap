@@ -24,8 +24,7 @@ pub use manifest::{
     validate_https_url,
 };
 pub use staging::{
-    ArtifactTransport, HandoffPlan, RollbackManager, RollbackRecord, StagedArtifact,
-    StagingManager,
+    ArtifactTransport, HandoffPlan, RollbackManager, RollbackRecord, StagedArtifact, StagingManager,
 };
 pub use verify::{
     VerifiedManifest, constant_time_eq_32, sha256_bytes, sha256_reader, verify_artifact_bytes,

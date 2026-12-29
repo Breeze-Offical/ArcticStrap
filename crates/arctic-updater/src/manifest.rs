@@ -183,8 +183,11 @@ mod tests {
     fn allows_only_https_on_allowlisted_host() {
         let hosts = vec!["github.com".to_string()];
         assert!(
-            validate_https_url("https://github.com/Breeze-offical/ArcticStrap/releases", &hosts)
-                .is_ok()
+            validate_https_url(
+                "https://github.com/Breeze-offical/ArcticStrap/releases",
+                &hosts
+            )
+            .is_ok()
         );
         assert!(validate_https_url("http://github.com/file", &hosts).is_err());
         assert!(validate_https_url("https://evil.example/file", &hosts).is_err());

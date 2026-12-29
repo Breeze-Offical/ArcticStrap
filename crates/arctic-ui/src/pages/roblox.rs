@@ -221,13 +221,10 @@ impl RobloxPageState {
             root = root.push(feedback_banner(msg, *tone));
         }
 
-        let top_row = row![
-            self.view_installations_card(wrap),
-            self.view_details_card(),
-        ]
-        .spacing(16)
-        .width(Length::Fill)
-        .align_y(Alignment::Start);
+        let top_row = row![self.view_installations_card(wrap), self.view_details_card(),]
+            .spacing(16)
+            .width(Length::Fill)
+            .align_y(Alignment::Start);
 
         root = root
             .push(top_row)
@@ -315,7 +312,12 @@ impl RobloxPageState {
             let empty = text("Select a discovered installation to inspect read-only details.")
                 .size(13)
                 .color(theme::TEXT_MUTED);
-            return status_card("Installation Details", "None Selected", StatusTone::Muted, empty.into());
+            return status_card(
+                "Installation Details",
+                "None Selected",
+                StatusTone::Muted,
+                empty.into(),
+            );
         };
 
         let (scope_label, access_label, tone) = match inst.scope {
@@ -392,7 +394,10 @@ impl RobloxPageState {
         if let Some(preview) = &self.config_preview {
             let truncated: String = preview.chars().take(1_200).collect();
             let note = if preview.len() > truncated.len() {
-                format!("Showing first {} characters (bounded preview).", truncated.len())
+                format!(
+                    "Showing first {} characters (bounded preview).",
+                    truncated.len()
+                )
             } else {
                 format!("Loaded {} bytes.", preview.len())
             };
@@ -436,7 +441,11 @@ impl RobloxPageState {
                     .color(theme::TEXT_MUTED),
             );
         } else {
-            body = body.push(text("Available Backups:").size(13).color(theme::TEXT_PRIMARY));
+            body = body.push(
+                text("Available Backups:")
+                    .size(13)
+                    .color(theme::TEXT_PRIMARY),
+            );
             for backup in &self.backups {
                 let name = backup
                     .file_name()
@@ -447,7 +456,10 @@ impl RobloxPageState {
                         .size(12)
                         .color(theme::TEXT_MUTED)
                         .width(Length::Fill),
-                    action_button("Restore...", wrap(RobloxMsg::RequestRestore(backup.clone()))),
+                    action_button(
+                        "Restore...",
+                        wrap(RobloxMsg::RequestRestore(backup.clone()))
+                    ),
                 ]
                 .spacing(8)
                 .align_y(Alignment::Center);
@@ -501,7 +513,9 @@ impl RobloxPageState {
                     } else {
                         theme::TEXT_PRIMARY
                     }),
-                    text(&settings.description).size(12).color(theme::TEXT_MUTED),
+                    text(&settings.description)
+                        .size(12)
+                        .color(theme::TEXT_MUTED),
                 ]
                 .spacing(2)
                 .width(Length::Fill),
@@ -521,10 +535,7 @@ impl RobloxPageState {
                         .size(13)
                         .color(theme::STATUS_WARN),
                     row![
-                        danger_button(
-                            "Confirm Delete",
-                            wrap(RobloxMsg::ConfirmDeleteProfile)
-                        ),
+                        danger_button("Confirm Delete", wrap(RobloxMsg::ConfirmDeleteProfile)),
                         action_button("Cancel", wrap(RobloxMsg::CancelDeleteProfile)),
                     ]
                     .spacing(8),

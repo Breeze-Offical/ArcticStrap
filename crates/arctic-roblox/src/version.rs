@@ -45,10 +45,7 @@ impl RobloxVersion {
             )));
         }
 
-        if !hash
-            .bytes()
-            .all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f'))
-        {
+        if !hash.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')) {
             return Err(ArcticError::Security(format!(
                 "invalid Roblox version {raw:?}: hash must be lowercase ASCII hexadecimal"
             )));

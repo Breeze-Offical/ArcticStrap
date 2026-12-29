@@ -97,8 +97,16 @@ impl LogsPageState {
         match &self.snapshot {
             Some(snap) => {
                 let mut meta = column![
-                    info_row("Log File", snap.path.display().to_string(), theme::TEXT_PRIMARY),
-                    info_row("Total Size", format!("{} bytes", snap.total_bytes), theme::TEXT_MUTED),
+                    info_row(
+                        "Log File",
+                        snap.path.display().to_string(),
+                        theme::TEXT_PRIMARY
+                    ),
+                    info_row(
+                        "Total Size",
+                        format!("{} bytes", snap.total_bytes),
+                        theme::TEXT_MUTED
+                    ),
                     info_row(
                         "Displayed Lines",
                         if snap.truncated {
@@ -126,7 +134,11 @@ impl LogsPageState {
 
                 root = root.push(status_card(
                     "Log Output",
-                    if snap.truncated { "Truncated" } else { "Loaded" },
+                    if snap.truncated {
+                        "Truncated"
+                    } else {
+                        "Loaded"
+                    },
                     if snap.truncated {
                         StatusTone::Warning
                     } else {

@@ -206,10 +206,7 @@ impl DashboardState {
             .align_y(Alignment::Start);
 
         let content = column![
-            section_header(
-                "Overview",
-                "Live status from ArcticStrap backend modules.",
-            ),
+            section_header("Overview", "Live status from ArcticStrap backend modules.",),
             top_row,
             bottom_row,
         ]
@@ -403,8 +400,16 @@ impl DashboardState {
                 "Not Run",
                 StatusTone::Warning,
                 column![
-                    info_row("Diagnostics", "No test run in this session".to_string(), theme::TEXT_PRIMARY),
-                    info_row("ICMP Packet Loss", "Unavailable (requires elevated APIs)".to_string(), theme::TEXT_MUTED),
+                    info_row(
+                        "Diagnostics",
+                        "No test run in this session".to_string(),
+                        theme::TEXT_PRIMARY
+                    ),
+                    info_row(
+                        "ICMP Packet Loss",
+                        "Unavailable (requires elevated APIs)".to_string(),
+                        theme::TEXT_MUTED
+                    ),
                     text(
                         "Run independent DNS and TCP handshake checks on the Network page. \
                          Generic DNS/TCP probes do not measure proprietary in-game Roblox latency.",
@@ -418,7 +423,11 @@ impl DashboardState {
                 "Unavailable",
                 StatusTone::Muted,
                 column![
-                    info_row("Status", "Measurement unavailable".to_string(), theme::STATUS_WARN),
+                    info_row(
+                        "Status",
+                        "Measurement unavailable".to_string(),
+                        theme::STATUS_WARN
+                    ),
                     text(reason).size(12).color(theme::TEXT_MUTED),
                 ]
                 .spacing(8),

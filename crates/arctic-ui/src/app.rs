@@ -291,10 +291,8 @@ impl ArcticStrapApp {
                     Ok(created) => {
                         self.roblox.new_profile_name.clear();
                         self.roblox.new_profile_desc.clear();
-                        self.roblox.feedback = Some((
-                            format!("Created profile '{created}'."),
-                            StatusTone::Success,
-                        ));
+                        self.roblox.feedback =
+                            Some((format!("Created profile '{created}'."), StatusTone::Success));
                         save_config_task(self.config.clone())
                     }
                     Err(err) => {
@@ -350,10 +348,8 @@ impl ArcticStrapApp {
                 if let Some(target) = self.roblox.pending_delete_profile.take() {
                     match self.config.delete_profile(&target) {
                         Ok(()) => {
-                            self.roblox.feedback = Some((
-                                format!("Deleted profile '{target}'."),
-                                StatusTone::Success,
-                            ));
+                            self.roblox.feedback =
+                                Some((format!("Deleted profile '{target}'."), StatusTone::Success));
                             save_config_task(self.config.clone())
                         }
                         Err(err) => {
@@ -540,7 +536,8 @@ fn load_config_safely(platform: &dyn Platform) -> (AppConfig, Option<String>) {
     }
 
     let res = (|| -> Result<AppConfig, String> {
-        let bytes = safe_fs::read_bounded(&path, MAX_APP_CONFIG_BYTES).map_err(|e| e.to_string())?;
+        let bytes =
+            safe_fs::read_bounded(&path, MAX_APP_CONFIG_BYTES).map_err(|e| e.to_string())?;
         let text = String::from_utf8(bytes).map_err(|e| e.to_string())?;
         AppConfig::from_json_str(&text).map_err(|e| e.to_string())
     })();

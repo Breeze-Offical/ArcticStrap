@@ -10,9 +10,7 @@ use arctic_core::{
 use arctic_net::{DiagnosticsConfig, run_diagnostics};
 use arctic_platform::safe_fs;
 use arctic_platform::{Platform, current_platform};
-use arctic_roblox::{
-    backup_basic_settings, discover_installations, restore_basic_settings,
-};
+use arctic_roblox::{backup_basic_settings, discover_installations, restore_basic_settings};
 use arctic_updater::offline_status;
 use clap::{Parser, Subcommand};
 
@@ -201,7 +199,10 @@ fn main() -> Result<()> {
             }
             RobloxCommand::RestoreConfig { backup_path } => {
                 restore_basic_settings(&platform, &backup_path)?;
-                println!("Restored Roblox configuration from {}", backup_path.display());
+                println!(
+                    "Restored Roblox configuration from {}",
+                    backup_path.display()
+                );
             }
         },
         Command::Net { action } => match action {

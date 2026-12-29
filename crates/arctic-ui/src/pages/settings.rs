@@ -196,7 +196,10 @@ impl SettingsPageState {
         match result {
             Ok(path) => {
                 self.load_warning = None;
-                self.feedback = Some((format!("Saved configuration to {path}."), StatusTone::Success));
+                self.feedback = Some((
+                    format!("Saved configuration to {path}."),
+                    StatusTone::Success,
+                ));
             }
             Err(err) => {
                 self.feedback = Some((err, StatusTone::Error));
@@ -378,8 +381,11 @@ impl SettingsPageState {
         .width(Length::Fill);
 
         let action_bar = if self.saving {
-            row![disabled_button("Saving..."), disabled_button("Reset to Defaults...")]
-                .spacing(10)
+            row![
+                disabled_button("Saving..."),
+                disabled_button("Reset to Defaults...")
+            ]
+            .spacing(10)
         } else {
             row![
                 primary_button("Save Settings", wrap(SettingsMsg::Save)),
@@ -389,7 +395,12 @@ impl SettingsPageState {
         };
 
         root = root
-            .push(status_card("Logging", "Validated", StatusTone::Info, logging_body.into()))
+            .push(status_card(
+                "Logging",
+                "Validated",
+                StatusTone::Info,
+                logging_body.into(),
+            ))
             .push(status_card(
                 "Network Diagnostic Defaults",
                 "Validated",

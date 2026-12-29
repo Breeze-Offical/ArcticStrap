@@ -58,7 +58,11 @@ pub fn view_updates<'a, M: 'a>(
     .width(Length::Fill);
 
     let policy_body = column![
-        info_row("Target Platform", "x86_64-pc-windows-msvc".to_string(), theme::TEXT_PRIMARY),
+        info_row(
+            "Target Platform",
+            "x86_64-pc-windows-msvc".to_string(),
+            theme::TEXT_PRIMARY
+        ),
         info_row("Update Channel", channel.to_string(), theme::TEXT_PRIMARY),
         info_row(
             "Startup Check Policy",
@@ -71,7 +75,11 @@ pub fn view_updates<'a, M: 'a>(
             theme::TEXT_MUTED,
         ),
         info_row("Allowed HTTPS Hosts", hosts, theme::TEXT_MUTED),
-        info_row("Anti-Downgrade", "Enforced (SemVer 2.0.0)".to_string(), theme::STATUS_OK),
+        info_row(
+            "Anti-Downgrade",
+            "Enforced (SemVer 2.0.0)".to_string(),
+            theme::STATUS_OK
+        ),
     ]
     .spacing(8)
     .width(Length::Fill);

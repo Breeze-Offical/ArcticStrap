@@ -93,7 +93,10 @@ impl NetworkPageState {
     }
 
     /// Applies the outcome of an async diagnostic run and returns a dashboard summary.
-    pub fn apply_result(&mut self, result: Result<DiagnosticReport, String>) -> NetworkOverviewState {
+    pub fn apply_result(
+        &mut self,
+        result: Result<DiagnosticReport, String>,
+    ) -> NetworkOverviewState {
         self.running = false;
         match result {
             Ok(report) => {
@@ -148,7 +151,11 @@ impl NetworkPageState {
                 } else {
                     "No diagnostic run has been executed in this session yet. Choose a host and click Run Diagnostics."
                 };
-                let badge = if self.running { "Running..." } else { "Not Run" };
+                let badge = if self.running {
+                    "Running..."
+                } else {
+                    "Not Run"
+                };
                 let tone = if self.running {
                     StatusTone::Info
                 } else {
@@ -261,43 +268,44 @@ impl NetworkPageState {
     fn view_stats_card<'a, M: 'a>(&'a self, report: &'a DiagnosticReport) -> Element<'a, M> {
         let mut body = column![].spacing(8).width(Length::Fill);
 
-        let (badge, tone) = match report.tcp_probe.as_ref().and_then(|p| p.stats.as_ref()) {
-            Some(stats) => {
-                body = body
-                    .push(info_row(
-                        "Min RTT (TCP)",
-                        format!("{:.2} ms", stats.min_ms),
-                        theme::TEXT_PRIMARY,
-                    ))
-                    .push(info_row(
-                        "Avg RTT (TCP)",
-                        format!("{:.2} ms", stats.avg_ms),
-                        theme::ACCENT,
-                    ))
-                    .push(info_row(
-                        "Max RTT (TCP)",
-                        format!("{:.2} ms", stats.max_ms),
-                        theme::TEXT_PRIMARY,
-                    ))
-                    .push(info_row(
-                        "Jitter",
-                        stats
-                            .jitter_ms
-                            .map(|j| format!("{j:.2} ms"))
-                            .unwrap_or_else(|| "Unavailable (< 2 samples)".to_string()),
-                        theme::TEXT_PRIMARY,
-                    ));
-                ("Measured", StatusTone::Info)
-            }
-            None => {
-                body = body.push(
+        let (badge, tone) =
+            match report.tcp_probe.as_ref().and_then(|p| p.stats.as_ref()) {
+                Some(stats) => {
+                    body = body
+                        .push(info_row(
+                            "Min RTT (TCP)",
+                            format!("{:.2} ms", stats.min_ms),
+                            theme::TEXT_PRIMARY,
+                        ))
+                        .push(info_row(
+                            "Avg RTT (TCP)",
+                            format!("{:.2} ms", stats.avg_ms),
+                            theme::ACCENT,
+                        ))
+                        .push(info_row(
+                            "Max RTT (TCP)",
+                            format!("{:.2} ms", stats.max_ms),
+                            theme::TEXT_PRIMARY,
+                        ))
+                        .push(info_row(
+                            "Jitter",
+                            stats
+                                .jitter_ms
+                                .map(|j| format!("{j:.2} ms"))
+                                .unwrap_or_else(|| "Unavailable (< 2 samples)".to_string()),
+                            theme::TEXT_PRIMARY,
+                        ));
+                    ("Measured", StatusTone::Info)
+                }
+                None => {
+                    body = body.push(
                     text("No successful TCP handshake samples available to compute latency/jitter.")
                         .size(13)
                         .color(theme::TEXT_MUTED),
                 );
-                ("Unavailable", StatusTone::Warning)
-            }
-        };
+                    ("Unavailable", StatusTone::Warning)
+                }
+            };
 
         let icmp_text = match &report.icmp_packet_loss {
             PacketLossStatus::Measured {
@@ -346,7 +354,11 @@ impl NetworkPageState {
         };
 
         let mut body = column![
-            info_row("Tested Address", probe.target_addr.clone(), theme::TEXT_PRIMARY),
+            info_row(
+                "Tested Address",
+                probe.target_addr.clone(),
+                theme::TEXT_PRIMARY
+            ),
             info_row("TCP Failure Rate", loss_label, theme::TEXT_PRIMARY),
             info_row("RTT Samples", samples_text, theme::TEXT_MUTED),
             info_row("Scope", report.scope_note.clone(), theme::TEXT_MUTED),
